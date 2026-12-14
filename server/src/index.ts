@@ -2,6 +2,8 @@ import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { connectDatabase } from "./config/database.js";
 import { env } from "./config/env.js";
 import { seedDemoData } from "./config/seedDemoData.js";
@@ -33,6 +35,18 @@ app.use("/api/v1/assistant", assistantRouter);
 app.use("/api/v1", (_request, response) =>
   response.status(404).json({ message: "API route not found." }),
 );
+const clientBuildDirectory = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../client/dist",
+);
+app.use(express.static(clientBuildDirectory));
+app.use((request, response, next) => {
+  if (request.method === "GET" && !request.path.startsWith("/api/")) {
+    response.sendFile(path.join(clientBuildDirectory, "index.html"));
+    return;
+  }
+  next();
+});
 app.use(
   (
     error: unknown,
@@ -61,7 +75,7 @@ async function start(): Promise<void> {
   try {
     await connectDatabase();
     await seedDemoData();
-    app.listen(env.PORT, "127.0.0.1", () =>
+    app.listen(env.PORT, "0.0.0.0", () =>
       console.log(
         "Employee onboarding API listening at http://127.0.0.1:" + env.PORT,
       ),

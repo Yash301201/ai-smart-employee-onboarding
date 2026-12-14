@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: sprout-onboarding-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -w server
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SETUP_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: DEMO_ACCOUNTS_ENABLED
+        value: "true"
+      - key: DEMO_ADMIN_EMAIL
+        value: admin.demo@example.com
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_EMPLOYEE_EMAIL
+        value: employee.demo@example.com
+      - key: DEMO_EMPLOYEE_PASSWORD
+        sync: false
