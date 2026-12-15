@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { api, readToken } from "../../lib/api";
+import { API_BASE_URL, api, readToken } from "../../lib/api";
 import type { Doc, User } from "../../app/types";
 import { Empty } from "../../components/Empty";
 export function Documents({
@@ -57,7 +57,7 @@ export function Documents({
   }
   async function download(d: Doc) {
     try {
-      const r = await fetch("/api/v1/documents/" + d._id + "/download", {
+      const r = await fetch(API_BASE_URL + "/documents/" + d._id + "/download", {
         headers: { Authorization: "Bearer " + (readToken() || "") },
       });
       if (!r.ok) throw new Error("Could not download this document.");

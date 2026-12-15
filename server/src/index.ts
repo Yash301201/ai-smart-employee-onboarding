@@ -77,7 +77,7 @@ async function start(): Promise<void> {
     await seedDemoData();
     app.listen(env.PORT, "0.0.0.0", () =>
       console.log(
-        "Employee onboarding API listening at http://127.0.0.1:" + env.PORT,
+        "Employee onboarding server listening on port " + env.PORT,
       ),
     );
   } catch (error) {
